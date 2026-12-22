@@ -1,25 +1,43 @@
 var paperSelector = "#preprints + ul > li, #Publications ~ h3 + ul > li, #miscellaneous + ul > li";
 var summaryHintTimer;
 var summaryHintClickTimer;
+var summaryHintCleanupTimer;
 var summaryHintShown = false;
 var simulatingSummaryClick = false;
 var swipeStart = null;
 var ignoredSwipe = null;
 var lastSwipePaper = null;
 var lastSwipeTimer;
+var lastScrollX = window.scrollX;
+var lastScrollY = window.scrollY;
 
 function supportsTouchSwipe() {
   return window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 }
 
 function hideSummaryHint() {
+  clearTimeout(summaryHintTimer);
   clearTimeout(summaryHintClickTimer);
+  clearTimeout(summaryHintCleanupTimer);
   document.querySelectorAll(".summary-hint").forEach(function (paper) {
     paper.classList.remove("summary-hint");
   });
 }
 
+function rearmSummaryHint() {
+  summaryHintShown = false;
+  scheduleSummaryHint();
+}
+
 function scheduleSummaryHint(event) {
+  if (event && event.type === "scroll") {
+    if (window.scrollX !== lastScrollX || window.scrollY !== lastScrollY) {
+      summaryHintShown = false;
+    }
+    lastScrollX = window.scrollX;
+    lastScrollY = window.scrollY;
+  }
+
   clearTimeout(summaryHintTimer);
   if (event && event.type === "pointerdown" && event.pointerType === "touch" && document.querySelector(".summary-hint")) {
     ignoredSwipe = {
@@ -33,6 +51,8 @@ function scheduleSummaryHint(event) {
   if (summaryHintShown) return;
 
   summaryHintTimer = setTimeout(function () {
+    if (summaryHintShown) return;
+
     var centerY = window.innerHeight / 2;
     var closestPaper = null;
     var closestDistance = Infinity;
@@ -69,7 +89,7 @@ document.addEventListener("click", function (event) {
     var hintedDetails = hintedPaper && hintedPaper.querySelector("details");
     if (hintedDetails) {
       hintedDetails.open = true;
-      setTimeout(hideSummaryHint, 1200);
+      summaryHintCleanupTimer = setTimeout(hideSummaryHint, 1200);
     }
     return;
   }
@@ -156,7 +176,16 @@ document.addEventListener("pointercancel", function () {
 });
 
 window.addEventListener("scroll", scheduleSummaryHint, { passive: true });
+document.addEventListener("scroll", scheduleSummaryHint, { passive: true });
+window.addEventListener("wheel", rearmSummaryHint, { passive: true });
+document.addEventListener("touchmove", rearmSummaryHint, { passive: true });
 window.addEventListener("resize", scheduleSummaryHint);
 document.addEventListener("pointerdown", scheduleSummaryHint, true);
-document.addEventListener("keydown", scheduleSummaryHint, true);
+document.addEventListener("keydown", function (event) {
+  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
+    rearmSummaryHint();
+  } else {
+    scheduleSummaryHint(event);
+  }
+}, true);
 scheduleSummaryHint();

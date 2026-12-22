@@ -5,6 +5,8 @@
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <meta name="google-site-verification" content="fIytXY575Nxnr06RpUCcDtBlYJnFlI2e59vCZp0TBE0" />
   <link href="assets/css/main.css" rel="stylesheet" type="text/css"/>
+  <link href="assets/css/mobile-nav.css" rel="stylesheet" type="text/css"/>
+  <script defer src="assets/js/mobile-nav.js"></script>
   <link href="https://fonts.googleapis.com" rel="preconnect"/><link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/>
   <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript">
   </script>
@@ -45,16 +47,15 @@
   <div data-collapse="small" data-animation="default" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar w-nav">
     <div class="container w-container">
       <div class="div-block">
-        <nav role="navigation" class="nav-menu w-nav-menu">
+        <nav id="site-navigation" role="navigation" class="nav-menu w-nav-menu">
           <a class="nav-link w-nav-link" style="font-size: 20px;" href="assets/stoian-cv.pdf" download>📄 CV as PDF</a>
           <a href="index.html" class="nav-link w-nav-link" style="font-size: 20px;">ℹ️ About</a>
           <a href="blog.html" class="nav-link w-nav-link" style="font-size: 20px;">🪶 Blog</a>
         </nav>
       </div>      
-      <div class="w-nav-button">
-        <div class="w-icon-nav-menu">
-        </div>
-      </div>
+      <button type="button" class="w-nav-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">
+        <span class="w-icon-nav-menu" aria-hidden="true"></span>
+      </button>
     </div>
   </div>
   <div>
