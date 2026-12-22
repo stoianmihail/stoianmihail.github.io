@@ -37,29 +37,25 @@ function scheduleSummaryHint(event) {
   summaryHintTimer = setTimeout(function () {
     if (summaryHintShown) return;
 
-    var centerY = window.innerHeight / 2;
-    var closestPaper = null;
-    var closestDistance = Infinity;
+    var firstVisiblePaper = null;
 
     document.querySelectorAll(paperSelector).forEach(function (paper) {
+      if (firstVisiblePaper) return;
+
       var details = paper.querySelector("details");
       var bounds = paper.getBoundingClientRect();
-      if (!details || details.open || bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      if (!details || details.open || bounds.top < 0 || bounds.bottom > window.innerHeight) return;
 
-      var distance = Math.abs((bounds.top + bounds.bottom) / 2 - centerY);
-      if (distance < closestDistance) {
-        closestPaper = paper;
-        closestDistance = distance;
-      }
+      firstVisiblePaper = paper;
     });
 
-    if (closestPaper) {
-      closestPaper.classList.add("summary-hint");
+    if (firstVisiblePaper) {
+      firstVisiblePaper.classList.add("summary-hint");
       summaryHintShown = true;
       summaryHintClickTimer = setTimeout(function () {
-        if (closestPaper.classList.contains("summary-hint")) {
+        if (firstVisiblePaper.classList.contains("summary-hint")) {
           simulatingSummaryClick = true;
-          closestPaper.click();
+          firstVisiblePaper.click();
         }
       }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500);
     }
