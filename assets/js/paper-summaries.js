@@ -77,9 +77,9 @@ function scheduleSummaryHint(event) {
           simulatingSummaryClick = true;
           closestPaper.click();
         }
-      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 250 : 1900);
+      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500);
     }
-  }, 3000);
+  }, 2000);
 }
 
 document.addEventListener("click", function (event) {
