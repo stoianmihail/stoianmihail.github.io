@@ -21,28 +21,167 @@
   <!-- <link href="TODO" rel="shortcut icon" type="image/x-icon"/> -->
 
   <style>
-    .tldr {
-      display: none;
-      margin-top: 0px;
+    #preprints + ul > li,
+    #Publications ~ h3 + ul > li,
+    #miscellaneous + ul > li {
+      list-style: none;
+      margin: 1rem 0;
+      padding: .65rem 0 .65rem .9rem;
+      border-left: 2px solid #e8e8e8;
+      transition: border-color 180ms ease;
     }
-    .show-button {
+    #preprints + ul > li:hover,
+    #Publications ~ h3 + ul > li:hover,
+    #miscellaneous + ul > li:hover {
+      border-left-color: #bdbdbd;
+    }
+    #preprints + ul,
+    #Publications ~ h3 + ul,
+    #miscellaneous + ul {
+      padding-left: 0;
+    }
+    #preprints + ul > li > p,
+    #Publications ~ h3 + ul > li > p,
+    #miscellaneous + ul > li > p {
+      margin: 0;
+    }
+    .content-width-div li:has(details) {
       cursor: pointer;
-      color: blue;
-      text-decoration: underline;
     }
-  </style>
-  <script>
-    function toggleTLDR() {
-      var tldr = document.getElementById("tldr");
-      if (tldr.style.display === "none") {
-        tldr.style.display = "block";
-        document.querySelector(".show-button").innerText = "Hide TL;DR";
-      } else {
-        tldr.style.display = "none";
-        document.querySelector(".show-button").innerText = "Show TL;DR";
+    .content-width-div li:has(details):focus-within {
+      border-left-color: #777;
+    }
+    .content-width-div li:has(details[open]) {
+      border-left-color: #aaa;
+    }
+    .content-width-div li.summary-hint {
+      position: relative;
+      z-index: 1;
+      border-left-color: #777;
+      transform: none;
+      transition: border-color 180ms ease;
+    }
+    .content-width-div li.swiped-open {
+      transform: translateX(14px);
+      transition: transform 1100ms cubic-bezier(.22, 1, .36, 1), border-color 180ms ease;
+    }
+    .content-width-div li.summary-hint::before {
+      content: "";
+      position: absolute;
+      top: 1.25rem;
+      right: 20%;
+      z-index: 2;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #525b63;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(50%, -50%) scale(.2);
+      animation: summary-click-center 450ms 1180ms ease-out forwards;
+    }
+    .content-width-div li.summary-hint::after {
+      content: "";
+      position: absolute;
+      top: 1.25rem;
+      right: 20%;
+      z-index: 2;
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid #707981;
+      border-radius: 50%;
+      background: rgba(112, 121, 129, .08);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(50%, -50%) scale(.25);
+      animation: summary-click-ripple 750ms 1050ms cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+    @keyframes summary-click-center {
+      35% { opacity: 1; transform: translate(50%, -50%) scale(1); }
+      70% { opacity: 1; transform: translate(50%, -50%) scale(.7); }
+      100% { opacity: 0; transform: translate(50%, -50%) scale(1.2); }
+    }
+    @keyframes summary-click-ripple {
+      20% { opacity: .7; }
+      100% { opacity: 0; transform: translate(50%, -50%) scale(2.8); }
+    }
+    .content-width-div details {
+      margin-top: 0;
+    }
+    .content-width-div details > summary {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .content-width-div details > summary::-webkit-details-marker {
+      display: none;
+    }
+    .content-width-div details > summary code {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .content-width-div details > p {
+      color: #444 !important;
+    }
+    .content-width-div details[open] > p {
+      margin: .85rem 0 0;
+      padding-left: .85rem;
+      border-left: 2px solid #d0d0d0;
+      line-height: 1.65;
+    }
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+      .content-width-div details {
+        interpolate-size: allow-keywords;
+      }
+      .content-width-div details::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size 560ms cubic-bezier(.22, 1, .36, 1),
+          content-visibility 560ms allow-discrete;
+      }
+      .content-width-div details[open]::details-content {
+        block-size: auto;
       }
     }
-  </script>
+    @media (prefers-reduced-motion: reduce) {
+      .content-width-div details::details-content {
+        transition-duration: 0.01ms;
+      }
+      .content-width-div li.summary-hint {
+        transform: none;
+        transition: none;
+      }
+      .content-width-div li.swiped-open {
+        transform: none;
+        transition: none;
+      }
+      .content-width-div li.summary-hint::before,
+      .content-width-div li.summary-hint::after {
+        animation: none;
+        opacity: 1;
+      }
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .content-width-div li:has(details) {
+        touch-action: pan-y;
+      }
+    }
+  </style>
+  <script defer src="assets/paper-summaries.js"></script>
 
   <!-- <script type='text/javascript' src='//platform-api.sharethis.com/js/sharethis.js#property=5b7c0e0392774f00113b1368&product=inline-share-buttons' async='async'></script> -->
 
