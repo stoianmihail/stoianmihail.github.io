@@ -3,7 +3,7 @@
   <title>Mihail Stoian</title>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <meta name="google-site-verification" content="fIytXY575Nxnr06RpUCcDtBlYJnFlI2e59vCZp0TBE0" />
-  <link href="assets/main.css" rel="stylesheet" type="text/css"/>
+  <link href="assets/css/main.css" rel="stylesheet" type="text/css"/>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/>
   <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js" type="text/javascript"></script>
@@ -180,8 +180,102 @@
         touch-action: pan-y;
       }
     }
+    .internship-company {
+      white-space: nowrap;
+    }
+    .internship-company img {
+      display: inline-block;
+      vertical-align: middle;
+      width: 1.1em;
+      height: 1.1em;
+      margin: 0 .28em 0 0;
+      box-shadow: none;
+      object-fit: contain;
+    }
+    .internship-company--gsl {
+      margin-right: 0;
+    }
+    .internship-company--gsl img {
+      margin-right: .12em;
+    }
+    .internship-company img[src$="microsoft-gsl-cropped.png"] {
+      width: 1.4em;
+      height: 1.3em;
+    }
+    .internship-company img[src$="oracle-loop.jpg"] {
+      width: 1.8em;
+      height: 1.2em;
+      object-fit: contain;
+      transform: translateY(-.12em);
+    }
+    .internship-company img[src$="amazon-aws.svg"] {
+      width: 1.85em;
+      height: 1.1em;
+    }
+    .navbar .w-nav-button {
+      border: 0;
+      background: transparent;
+      color: #333;
+      line-height: 1;
+    }
+    .navbar .w-icon-nav-menu {
+      position: relative;
+      display: block;
+      width: 24px;
+      height: 18px;
+      background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+      font-size: 0;
+    }
+    .navbar .w-icon-nav-menu::before,
+    .navbar .w-icon-nav-menu::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: currentColor;
+      transition: transform 180ms ease, top 180ms ease, bottom 180ms ease;
+    }
+    .navbar .w-icon-nav-menu::before {
+      top: 2px;
+    }
+    .navbar .w-icon-nav-menu::after {
+      bottom: 2px;
+    }
+    .navbar .w-nav-button[aria-expanded="true"] .w-icon-nav-menu {
+      background: none;
+    }
+    .navbar .w-nav-button[aria-expanded="true"] .w-icon-nav-menu::before {
+      top: 8px;
+      transform: rotate(45deg);
+    }
+    .navbar .w-nav-button[aria-expanded="true"] .w-icon-nav-menu::after {
+      bottom: 8px;
+      transform: rotate(-45deg);
+    }
+    @media (max-width: 767px) {
+      .navbar .nav-menu.is-open {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        z-index: 1001;
+        display: flex;
+        flex-direction: column;
+        float: none;
+        padding: 8px 16px;
+        border-top: 1px solid #e8e8e8;
+        background: #fff;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, .1);
+      }
+      .navbar .nav-menu.is-open .nav-link {
+        display: block;
+        padding: 14px 8px;
+      }
+    }
   </style>
-  <script defer src="assets/paper-summaries.js"></script>
+  <script defer src="assets/js/paper-summaries.js"></script>
+  <script defer src="assets/js/mobile-nav.js"></script>
 
   <!-- <script type='text/javascript' src='//platform-api.sharethis.com/js/sharethis.js#property=5b7c0e0392774f00113b1368&product=inline-share-buttons' async='async'></script> -->
 
@@ -193,26 +287,25 @@
   <div data-collapse="small" data-animation="default" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar w-nav">
     <div class="container w-container">
       <div class="div-block">
-        <nav role="navigation" class="nav-menu w-nav-menu">
+        <nav id="site-navigation" role="navigation" class="nav-menu w-nav-menu">
           <a class="nav-link w-nav-link" style="font-size: 20px;" href="assets/stoian-cv.pdf" download>📄 CV as PDF</a>
           <a href="teaching.html" class="nav-link w-nav-link" style="font-size: 20px;">🍏 Teaching</a>
           <a href="blog.html" class="nav-link w-nav-link" style="font-size: 20px;">🪶 Blog</a>
         </nav>
       </div>      
-      <div class="w-nav-button">
-        <div class="w-icon-nav-menu">
-        </div>
-      </div>
+      <button type="button" class="w-nav-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">
+        <span class="w-icon-nav-menu" aria-hidden="true"></span>
+      </button>
     </div>
   </div>
   <div class="w-container">
     <div class="content-width-div w-clearfix">
-      <!-- <img src="assets/profile.jpg" loading="lazy" width="200" sizes="200px" alt="" srcset="assets/main-profile-2.jpg" class="image-3"/> -->
+      <!-- <img src="assets/images/main-profile.jpg" loading="lazy" width="200" sizes="200px" alt="" srcset="assets/images/main-profile-2.jpg" class="image-3"/> -->
       <h3 class="home-heading">Mihail Stoian</h3>
       <div href="" class="w-richtext">
         <p>I am a fourth-year PhD student in the newly-founded <a href="https://utndatasystems.github.io">Data Systems Lab</a> at UTN, advised by Andreas Kipf. My current focus is on robust query processing.</p>
         <p>Previously, I worked as a student research assistant in the <a href="https://db.in.tum.de/">TUM database group</a> (Prof. Thomas Neumann) and in the <a href="https://www.cs.cit.tum.de/en/daml/home/">DAML group</a> (Prof. Stephan Günnemann).</p>
-        <p>During my studies I completed research internships at Databricks, Microsoft GSL, Oracle Labs, and Amazon Redshift.</p>
+        <p>During my studies I completed research internships at <span class="internship-company"><img src="assets/images/company-icons/databricks.svg" alt="" aria-hidden="true"/>Databricks</span>, <span class="internship-company internship-company--gsl"><img src="assets/images/company-icons/microsoft-gsl-cropped.png" alt="" aria-hidden="true"/>Microsoft GSL</span>, <span class="internship-company"><img src="assets/images/company-icons/oracle-loop.jpg" alt="" aria-hidden="true"/>Oracle Labs</span>, and <span class="internship-company"><img src="assets/images/company-icons/amazon-aws.svg" alt="" aria-hidden="true"/>Amazon Redshift</span>.</p>
         <p>Working in algorithm design when time permits.</p>
         <p>[<a href="https://scholar.google.com/citations?user=7PEMO6UAAAAJ&hl=en">Google Scholar</a>] | [<a href="https://github.com/stoianmihail">GitHub</a>] | [<a href="https://x.com/mihail_sto">Twitter</a>]</p>
       </div>
@@ -318,7 +411,7 @@
                 <details>
                   <summary><code>TL;DR</code></summary><br />
                   <p style="color: #FF8C00">
-                    _The_ benchmark for testing workload-optimized components. We stress test four commercial data warehouse platforms to understand the impact of these components.
+                    <em>The</em> benchmark for testing workload-optimized components. We stress test four commercial data warehouse platforms to understand the impact of these components.
                   </p>
                 </details>
               </p>
@@ -389,7 +482,7 @@
                 <em>STACS 2026</em>
                 <br />
                 <br />
-                  [<a href="./assets/mind-the-gap-slides-stacs2026.pdf" style="color: gray;">Slides @STACS</a>]
+                  [<a href="./assets/slides/mind-the-gap-slides-stacs2026.pdf" style="color: gray;">Slides @STACS</a>]
                 <br />
                 <details>
                   <summary><code>TL;DR</code></summary><br />
@@ -432,7 +525,7 @@
               <em>VLDB 2025</em>
               <br />
               <br />
-                [<a href="./assets/parachute-slides-vldb25.pdf" style="color: gray;">Slides @VLDB</a>]
+                [<a href="./assets/slides/parachute-slides-vldb25.pdf" style="color: gray;">Slides @VLDB</a>]
               <br />
               <details>
                 <summary><code>TL;DR</code></summary><br />
@@ -452,7 +545,7 @@
               <em>AIDB @VLDB 2025</em>
               <br />
               <br />
-                [<a href="./assets/nutella-slides-aidb25.pdf" style="color: gray;">Slides @AIDB</a>]
+                [<a href="./assets/slides/nutella-slides-aidb25.pdf" style="color: gray;">Slides @AIDB</a>]
               <br />
               <details>
                 <summary><code>TL;DR</code></summary><br />
@@ -474,7 +567,7 @@
               <b style="color: red;">SIGMOD'25 Honorable Mention</b> + <b style="color: red;">SIGMOD'26 Research Highlight</b>
               <br />
               <br />
-                [<a href="./assets/dpconv-gsl.pdf" style="color: gray;">Slides @Microsoft GSL</a>] [<a href="./assets/dpconv-sigmod.pdf" style="color: gray;">Slides @SIGMOD</a>]
+                [<a href="./assets/slides/dpconv-gsl.pdf" style="color: gray;">Slides @Microsoft GSL</a>] [<a href="./assets/slides/dpconv-sigmod.pdf" style="color: gray;">Slides @SIGMOD</a>]
               <details>
                 <summary><code>TL;DR</code></summary><br />
                 <p style="color: #FF8C00">
@@ -495,7 +588,7 @@
               <details>
                 <summary><code>TL;DR</code></summary><br />
                 <p style="color: #FF8C00">
-                  _The_ benchmark for instance-optimized database components.
+                  <em>The</em> benchmark for instance-optimized database components.
                 </p>
               </details>
             </p>
@@ -550,7 +643,7 @@
               <em>Table Representation Learning @ NeurIPS 2024</em>
               <br />
               <br />
-              [<a href="./assets/virtual-slides-short.pdf" style="color: gray;">Slides @TRL</a>]
+              [<a href="./assets/slides/virtual-slides-short.pdf" style="color: gray;">Slides @TRL</a>]
               <details>
                 <summary><code>TL;DR</code></summary><br />
                 <p style="color: #FF8C00">
@@ -595,7 +688,7 @@
               <em>WAOA @ ALGO 2024</em>
               <br />
               <br />
-              [<a href="assets/approx-min-sum-conv.pdf" style="color: gray;">Slides @WAOA</a>]
+              [<a href="assets/slides/approx-min-sum-conv.pdf" style="color: gray;">Slides @WAOA</a>]
               <details>
                 <summary><code>TL;DR</code></summary><br />
                 <p style="color: #FF8C00">
@@ -747,7 +840,7 @@
               <p style="color: #FF8C00">
                 This <a href="https://xkcd.com/399/" style="color: black;">xkcd</a> needs a remake.
                 <div style="text-align: center;">
-                  <img src="assets/tsp-before.png" alt="Description of image" style="width:auto;height:auto; display: block; margin: 0 auto;"/>
+                  <img src="assets/images/tsp-before.png" alt="Description of image" style="width:auto;height:auto; display: block; margin: 0 auto;"/>
                   <span style="text-align: center; font-size: 10px;">Original: https://xkcd.com/399/</span>
                 </div>
               </p>
