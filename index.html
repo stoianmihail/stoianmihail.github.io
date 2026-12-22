@@ -62,10 +62,6 @@
       transform: none;
       transition: border-color 180ms ease;
     }
-    .content-width-div li.swiped-open {
-      transform: translateX(14px);
-      transition: transform 1100ms cubic-bezier(.22, 1, .36, 1), border-color 180ms ease;
-    }
     .content-width-div li.summary-hint::before {
       content: "";
       position: absolute;
@@ -166,19 +162,10 @@
         transform: none;
         transition: none;
       }
-      .content-width-div li.swiped-open {
-        transform: none;
-        transition: none;
-      }
       .content-width-div li.summary-hint::before,
       .content-width-div li.summary-hint::after {
         animation: none;
         opacity: 1;
-      }
-    }
-    @media (hover: none) and (pointer: coarse) {
-      .content-width-div li:has(details) {
-        touch-action: pan-y;
       }
     }
     .internship-company {
